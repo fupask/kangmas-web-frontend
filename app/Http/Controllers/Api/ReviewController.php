@@ -11,13 +11,6 @@ use Illuminate\Http\Request;
 
 class ReviewController extends Controller
 {
-    /**
-     * Submit a review for a completed order.
-     *
-     * Only the user (customer) who owns the order can review it,
-     * and the order must be in "completed" status.
-     * After storing, auto-recalculates tukang avg_rating & total_reviews.
-     */
     public function store(Request $request): JsonResponse
     {
         $user = $request->user();
